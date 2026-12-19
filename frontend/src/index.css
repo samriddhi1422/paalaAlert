@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #F8F7F2;
+  --color-ink: #343A30;
+
+  --color-forest-50: #F1F5F0;
+  --color-forest-100: #E4ECE3;
+  --color-forest-200: #C8D8C9;
+  --color-forest-400: #72977A;
+  --color-forest-600: #3C684B;
+  --color-forest-800: #244B36;
+
+  --font-body: sans-serif;
+  --font-display: sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface font-body text-ink antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@utility animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+@layer utilities {
+  .skeleton {
+    @apply relative overflow-hidden bg-forest-100/70;
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent;
+  }
+}
