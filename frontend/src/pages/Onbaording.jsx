@@ -12,8 +12,8 @@ import {
   BellRing,
 } from "lucide-react";
 
-import Logo from "../components/Logo";
-import LangToggle from "../components/LangToggle";
+import Logo from "../Components/Logo";
+import LangToggle from "../Components/LangToggle";
 const crops = [
   { id: "wheat", en: "Wheat", hi: "गेहूँ", emoji: "🌾" },
   { id: "gram", en: "Gram", hi: "चना", emoji: "🫘" },

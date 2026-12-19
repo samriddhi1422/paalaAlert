@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Leaf, CloudSun, BellRing, LogIn } from "lucide-react";
 import Logo from "../Components/Logo";
-import LangToggle from "../components/LangToggle";
+import LangToggle from "../Components/LangToggle";
 
 export default function Landing() {
   const navigate = useNavigate();
