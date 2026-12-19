@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { signIn } from "aws-amplify/auth";
+import { signIn, signOut } from "aws-amplify/auth";
 import { useNavigate, Link } from "react-router-dom";
 import { LockKeyhole, Phone, ArrowRight } from "lucide-react";
 import Logo from "../Components/Logo";
@@ -23,30 +23,39 @@ export default function Login() {
     }
 
     try {
-      setLoading(true);
+  setLoading(true);
 
-    const result = await signIn({
-  username: `+91${mobile}`,
-  options: {
-    authFlowType: "USER_AUTH",
-    preferredChallenge: "PASSWORD",
-  },
-  password,
-});
+  // Temporary: clear any existing authenticated session
+  try {
+    await signOut();
+  } catch (logoutError) {
+    console.log("No previous session:", logoutError);
+  }
 
-      if (result.isSignedIn) {
-        navigate("/dashboard");
-      } else {
-        setError(
-          `Additional authentication required: ${result.nextStep.signInStep}`
-        );
-      }
-    } catch (err) {
-      console.error("Login error:", err);
-      setError(err.message || "Login failed. Check your credentials.");
-    } finally {
-      setLoading(false);
-    }
+  const result = await signIn({
+    username: `+91${mobile}`,
+    password,
+    options: {
+      authFlowType: "USER_AUTH",
+      preferredChallenge: "PASSWORD",
+    },
+  });
+
+  console.log("Sign-in result:", result);
+
+  if (result.isSignedIn) {
+    navigate("/dashboard");
+  } else {
+    setError(
+      `Additional authentication required: ${result.nextStep.signInStep}`
+    );
+  }
+} catch (err) {
+  console.error("Login error:", err);
+  setError(err.message || "Login failed. Check your credentials.");
+} finally {
+  setLoading(false);
+}
   };
 
   return (
