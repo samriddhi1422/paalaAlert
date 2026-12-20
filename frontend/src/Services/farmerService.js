@@ -28,3 +28,23 @@ export async function registerFarmer(farmerData) {
 
   return result;
 }
+export async function getFarmerProfile(accessToken) {
+  const response = await fetch(
+    `${API_URL}/getFarmerProfile`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Unable to fetch farmer profile.");
+  }
+
+  return result.farmer;
+}
